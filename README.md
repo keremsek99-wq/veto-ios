@@ -42,9 +42,14 @@ screenshot shows its "plans couldn't load" state; real prices appear in TestFlig
    subscription group `VETO Pro` with
    - `veto.pro.yearly` — $59.99 / year, introductory offer: free, 2 weeks
    - `veto.pro.monthly` — $9.99 / month, no intro offer
-4. **Secrets** (Settings → Secrets and variables → Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`
+4. **Store listing** (done): subtitle, Education/Productivity, 4+, description, keywords, support and
+   marketing URLs, review notes, free with 174 regions (China mainland excluded: AIGC filing), privacy
+   "Data Not Collected" (needs **Publish**), screenshots from `store/compose.py`. Still needed: App Review
+   contact details.
+5. **Secrets** (Settings → Secrets and variables → Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`
    for `testflight.yml`; optional `ANTHROPIC_API_KEY` for `content.yml` (daily packs).
-5. Run **testflight** from the Actions tab.
+6. Run **testflight** from the Actions tab, attach the build and both subscriptions to 1.0, add the
+   subscription review screenshot (paywall from TestFlight), submit.
 
 App privacy label: Data Not Collected.
 
