@@ -1,0 +1,50 @@
+name: checks
+
+# Content rules and the Python selector mirror. Linux, cheap.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seed pool rebuilds identically
+        run: |
+          python pipeline/seed_drills.py
+          git diff --exit-code Veto/Resources/drills.json
+      - name: Validate bundled pool and daily packs
+        run: python pipeline/content_rules.py
+      - name: Python selector matches the pinned Swift ids
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "pipeline")
+          from selector import drills_for_day, load_pool
+          from pathlib import Path
+          pool = load_pool(Path("Veto/Resources/drills.json"))
+          expected = {
+              1: ["mkt-002", "fin-001", "ctr-005", "code-007", "mkt-004"],
+              2: ["fin-003", "day-005", "mkt-007", "code-008", "fin-006"],
+              3: ["ctr-007", "ctr-002", "mkt-003", "code-005", "code-002"],
+              38: ["mkt-002", "fin-001", "ctr-005", "code-007", "ctr-008"],
+          }
+          for day, ids in expected.items():
+              got = [d["id"] for d in drills_for_day(pool, day)]
+              assert got == ids, (day, got)
+          print("selector ok")
+          PY

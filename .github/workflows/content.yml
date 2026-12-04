@@ -1,0 +1,59 @@
+# Writes the next two Daily VETO packs to docs/packs and commits them to main.
+# GitHub Pages (main /docs) then serves them at /packs/YYYY-MM-DD.json.
+# Does nothing until the ANTHROPIC_API_KEY Actions secret exists; the app
+# falls back to its bundled pool for any date without a pack.
+name: content
+
+on:
+  schedule:
+    # 03:17 UTC: the earliest time zone (UTC+14) starts a new day at 10:00 UTC,
+    # so packs for tomorrow are in place well before anyone opens them.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days ahead to fill, starting tomorrow"
+        required: false
+        default: "2"
+
+concurrency:
+  group: content
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate packs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "ANTHROPIC_API_KEY is not set; skipping. The app uses its bundled pool."
+            exit 0
+          fi
+          if [ -z "${ANTHROPIC_MODEL:-}" ]; then unset ANTHROPIC_MODEL; fi
+          python pipeline/generate_pack.py --days "${{ github.event.inputs.days || '2' }}"
+          python pipeline/content_rules.py
+      - name: Commit new packs
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain docs/packs)" ]; then
+            echo "No new packs."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/packs
+          git commit -m "content: daily packs $(date -u +%Y-%m-%d)"
+          git push

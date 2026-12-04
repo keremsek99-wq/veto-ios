@@ -1,0 +1,92 @@
+{
+  "identifier" : "VetoPro",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "VETO",
+    "_developerTeamID" : "Y2QMC43SDB",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "VETO_PRO",
+      "localizations" : [
+
+      ],
+      "name" : "VETO Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "59.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "VETO_YEARLY",
+          "introductoryOffer" : {
+            "internalID" : "VETO_YEARLY_TRIAL",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3W"
+          },
+          "localizations" : [
+            {
+              "description" : "Unlimited practice, blind-spot drills, full score and calibration.",
+              "displayName" : "VETO Pro Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "veto.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "VETO Pro Yearly",
+          "subscriptionGroupID" : "VETO_PRO",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "9.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "VETO_MONTHLY",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited practice, blind-spot drills, full score and calibration.",
+              "displayName" : "VETO Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "veto.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "VETO Pro Monthly",
+          "subscriptionGroupID" : "VETO_PRO",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

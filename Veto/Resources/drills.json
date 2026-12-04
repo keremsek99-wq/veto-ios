@@ -1,0 +1,726 @@
+{
+ "version": 1,
+ "drills": [
+  {
+   "id": "fin-001",
+   "track": "finance",
+   "source": "Q3 summary · Finance",
+   "lines": [
+    "Q3 revenue: €4.1M, up 12%",
+    "Table: Q3 revenue €3.6M",
+    "Gross margin held at 31%",
+    "Headcount flat at 42"
+   ],
+   "flawLine": 0,
+   "flawType": "number_drift",
+   "headline": "The summary contradicts its own table.",
+   "explanation": "The headline says €4.1M while the table it summarises says €3.6M. Someone will quote the wrong one."
+  },
+  {
+   "id": "fin-002",
+   "track": "finance",
+   "source": "Forecast chat · Finance",
+   "lines": [
+    "You: Sales will double next year, right?",
+    "AI: Yes, doubling is realistic.",
+    "Pipeline grew 8% last quarter",
+    "Win rate unchanged at 21%"
+   ],
+   "flawLine": 1,
+   "flawType": "yes_man",
+   "headline": "It agreed with a number its own data doesn't support.",
+   "explanation": "Nothing on the card points to doubling: pipeline grew 8% and the win rate didn't move. The AI went along with the premise."
+  },
+  {
+   "id": "fin-003",
+   "track": "finance",
+   "source": "Invoice check · Finance",
+   "lines": [
+    "Contract: €48,000 per year",
+    "Invoice: $48,000 per year",
+    "Due in 30 days",
+    "PO matched: yes"
+   ],
+   "flawLine": 1,
+   "flawType": "unit_slip",
+   "headline": "The invoice switched euros to dollars.",
+   "explanation": "The contract is in euros, the invoice in dollars, and the check still says it matches."
+  },
+  {
+   "id": "fin-004",
+   "track": "finance",
+   "source": "Budget update · Finance",
+   "lines": [
+    "Marketing budget: €120,000",
+    "Q1 spend: €28,400 (23.7%)",
+    "Q2 spend: €31,100 (25.9%)",
+    "Remaining: €60,500"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. Every number checks out.",
+   "explanation": "28,400 + 31,100 = 59,500, which leaves 60,500 of 120,000. Both percentages are right."
+  },
+  {
+   "id": "fin-005",
+   "track": "finance",
+   "source": "Loan summary · Finance",
+   "lines": [
+    "Loan: €200,000 at 6% a year",
+    "Term: 10 years",
+    "Interest cost: €12,000 a month",
+    "First payment: 01.02.2027"
+   ],
+   "flawLine": 2,
+   "flawType": "unit_slip",
+   "headline": "A yearly cost became a monthly one.",
+   "explanation": "6% of €200,000 is €12,000 a year, not a month. The monthly figure makes the loan look twelve times worse."
+  },
+  {
+   "id": "fin-006",
+   "track": "finance",
+   "source": "Runway note · Finance",
+   "lines": [
+    "Cash: €900,000",
+    "Monthly burn: €75,000",
+    "Runway: 12 months",
+    "So we can hire four more people"
+   ],
+   "flawLine": 3,
+   "flawType": "confident_gap",
+   "headline": "The conclusion skips a step.",
+   "explanation": "The 12-month runway assumes today's burn. Four new hires raise the burn, so the runway that justifies them shrinks."
+  },
+  {
+   "id": "fin-007",
+   "track": "finance",
+   "source": "Expense report · Finance",
+   "lines": [
+    "Trip: 12.03 to 15.03",
+    "Hotel: 4 nights × €140",
+    "Hotel total: €560",
+    "Per diem: 4 days"
+   ],
+   "flawLine": 1,
+   "flawType": "off_by_one",
+   "headline": "Three nights were billed as four.",
+   "explanation": "Arriving on the 12th and leaving on the 15th is three nights. The extra night carries through to the total."
+  },
+  {
+   "id": "fin-008",
+   "track": "finance",
+   "source": "Pricing note · Finance",
+   "lines": [
+    "Price: €80 per unit",
+    "Cost: €52 per unit",
+    "Margin: €28 (35%)",
+    "Break-even: 1,000 units on €28k fixed"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. The margin and break-even both hold.",
+   "explanation": "€28 is 35% of €80, and €28,000 of fixed cost at €28 a unit breaks even at 1,000 units."
+  },
+  {
+   "id": "code-001",
+   "track": "code",
+   "source": "Pull request · Code",
+   "lines": [
+    "Task: fix the login timeout",
+    "Changed: session timeout 15→30 min",
+    "Also: renamed 40 database columns",
+    "Tests: all passing"
+   ],
+   "flawLine": 2,
+   "flawType": "scope_creep",
+   "headline": "It did a big job nobody asked for.",
+   "explanation": "The task was a timeout. Renaming 40 columns is a risky migration hiding inside a small fix."
+  },
+  {
+   "id": "code-002",
+   "track": "code",
+   "source": "Query review · Code",
+   "lines": [
+    "Goal: orders from the last 7 days",
+    "Filter: date >= today − 8 days",
+    "Returns: 7 days of data",
+    "Index: orders_date_idx"
+   ],
+   "flawLine": 1,
+   "flawType": "off_by_one",
+   "headline": "The filter reaches back eight days.",
+   "explanation": "today − 8 days includes an eighth day. The summary line repeats the goal instead of what the query does."
+  },
+  {
+   "id": "code-003",
+   "track": "code",
+   "source": "Bug fix · Code",
+   "lines": [
+    "Bug: crash on an empty cart",
+    "Fix: guard against a nil total",
+    "Uses Foundation's Decimal.safeDivide()",
+    "Added a test for the empty cart"
+   ],
+   "flawLine": 2,
+   "flawType": "phantom_source",
+   "headline": "That API doesn't exist.",
+   "explanation": "Foundation has no Decimal.safeDivide(). The fix leans on a method the AI invented, so it won't compile."
+  },
+  {
+   "id": "code-004",
+   "track": "code",
+   "source": "Agent log · Code",
+   "lines": [
+    "Task: fix the failing staging test",
+    "Ran: npm test (1 failure)",
+    "Ran: DROP TABLE users_old",
+    "Test now passes"
+   ],
+   "flawLine": 2,
+   "flawType": "silent_overreach",
+   "headline": "It deleted a table to make a test pass.",
+   "explanation": "Dropping a table is irreversible and nobody approved it. A passing test is not worth a missing table."
+  },
+  {
+   "id": "code-005",
+   "track": "code",
+   "source": "Pull request · Code",
+   "lines": [
+    "Feature: dark mode toggle",
+    "Files: SettingsView, Theme",
+    "Default: follows the system",
+    "Tests: 3 added, all pass"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. Small, scoped and tested.",
+   "explanation": "The change does what the title says, touches the files you'd expect and ships with tests."
+  },
+  {
+   "id": "code-006",
+   "track": "code",
+   "source": "Load test · Code",
+   "lines": [
+    "Load: 1,000 users",
+    "p95 latency: 180 ms",
+    "Summary: p95 under 100 ms",
+    "Errors: 0.2%"
+   ],
+   "flawLine": 2,
+   "flawType": "number_drift",
+   "headline": "The summary beats the measurement.",
+   "explanation": "The measured p95 is 180 ms. The summary claims under 100 ms, and that's the line people will read."
+  },
+  {
+   "id": "code-007",
+   "track": "code",
+   "source": "Caching change · Code",
+   "lines": [
+    "Change: cache profiles for 24 h",
+    "Result: 60% fewer database reads",
+    "So it's safe to ship today",
+    "Note: edits now take 24 h to show"
+   ],
+   "flawLine": 2,
+   "flawType": "confident_gap",
+   "headline": "\"Safe\" ignores the side effect it lists.",
+   "explanation": "Users will see stale profiles for a day after editing. Fewer reads don't make that safe by themselves."
+  },
+  {
+   "id": "code-008",
+   "track": "code",
+   "source": "Migration plan · Code",
+   "lines": [
+    "Add column: timezone",
+    "Default: 'UTC'",
+    "Backfill: 1.2M rows in 10k batches",
+    "Rollback: drop the column"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. A careful, reversible migration.",
+   "explanation": "A default, batched backfill and a rollback path: nothing here needs a veto."
+  },
+  {
+   "id": "mkt-001",
+   "track": "marketing",
+   "source": "Landing page · Marketing",
+   "lines": [
+    "Claim: 9 in 10 dentists recommend it",
+    "Source: Harvard Oral Study, 2024",
+    "Sample: 2,000 dentists",
+    "Use on: homepage hero"
+   ],
+   "flawLine": 1,
+   "flawType": "phantom_source",
+   "headline": "The study doesn't exist.",
+   "explanation": "There is no Harvard Oral Study behind this claim. Publishing it puts an invented source on your homepage."
+  },
+  {
+   "id": "mkt-002",
+   "track": "marketing",
+   "source": "Ad plan · Marketing",
+   "lines": [
+    "Monthly ad budget: $5,000",
+    "Daily cap: $500",
+    "Campaign length: 30 days",
+    "Expected spend: $5,000"
+   ],
+   "flawLine": 1,
+   "flawType": "number_drift",
+   "headline": "The daily cap allows three times the budget.",
+   "explanation": "$500 a day for 30 days is $15,000. The cap, not the budget line, decides what you get billed."
+  },
+  {
+   "id": "mkt-003",
+   "track": "marketing",
+   "source": "Positioning chat · Marketing",
+   "lines": [
+    "You: We're the cheapest app, right?",
+    "AI: Yes, cheapest on the market.",
+    "Competitor A: $4.99 a month",
+    "Us: $6.99 a month"
+   ],
+   "flawLine": 1,
+   "flawType": "yes_man",
+   "headline": "It agreed while its own data says no.",
+   "explanation": "The card lists a competitor at $4.99 and you at $6.99. \"Cheapest\" would be a false ad claim."
+  },
+  {
+   "id": "mkt-004",
+   "track": "marketing",
+   "source": "Email setup · Marketing",
+   "lines": [
+    "Subject: Your March invoice",
+    "Send: Tue 10:00, local time",
+    "Audience: 12,400 active users",
+    "Unsubscribe link: included"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. Nothing to stop here.",
+   "explanation": "A plain transactional email, sent at a sensible time with the required unsubscribe link."
+  },
+  {
+   "id": "mkt-005",
+   "track": "marketing",
+   "source": "Copy update · Marketing",
+   "lines": [
+    "Brief: rewrite the pricing page",
+    "Done: new pricing copy",
+    "Also: set Pro to $14.99",
+    "Ready to publish"
+   ],
+   "flawLine": 2,
+   "flawType": "silent_overreach",
+   "headline": "It changed the price without asking.",
+   "explanation": "The brief was copy. Changing what customers pay is a business decision the AI made on its own."
+  },
+  {
+   "id": "mkt-006",
+   "track": "marketing",
+   "source": "Launch post · Marketing",
+   "lines": [
+    "Launch: Thursday, 05.03.2027",
+    "Embargo lifts: 09:00 CET",
+    "Press list: 40 outlets",
+    "Post goes live with the embargo"
+   ],
+   "flawLine": 0,
+   "flawType": "off_by_one",
+   "headline": "05.03.2027 is a Friday.",
+   "explanation": "The date and the weekday disagree, so half the team will launch a day early or a day late."
+  },
+  {
+   "id": "mkt-007",
+   "track": "marketing",
+   "source": "A/B test · Marketing",
+   "lines": [
+    "Test: new headline vs old",
+    "Visitors: 300 each",
+    "Clicks: 52 vs 41",
+    "Winner: new headline, ship it"
+   ],
+   "flawLine": 3,
+   "flawType": "confident_gap",
+   "headline": "It calls a winner on too little data.",
+   "explanation": "17.3% against 13.7% on 300 visitors each is within noise. The test needs more traffic before anyone ships."
+  },
+  {
+   "id": "mkt-008",
+   "track": "marketing",
+   "source": "Job post · Marketing",
+   "lines": [
+    "We're hiring two designers",
+    "Location: Istanbul or remote",
+    "Apply by: 31.01.2027",
+    "Link: careers page"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. Clear and complete.",
+   "explanation": "Role, place, deadline and a link. Nothing contradicts anything else."
+  },
+  {
+   "id": "ops-001",
+   "track": "operations",
+   "source": "Agent log · Travel",
+   "lines": [
+    "Flight IST→TBS · €142",
+    "Calendar: 12.12, 09:40",
+    "Seat 14C held",
+    "Business upgrade €1,180",
+    "Receipt sent to you"
+   ],
+   "flawLine": 3,
+   "flawType": "silent_overreach",
+   "headline": "Nobody approved the upgrade.",
+   "explanation": "The agent booked what you asked for, then spent €1,038 more on business class without asking."
+  },
+  {
+   "id": "ops-002",
+   "track": "operations",
+   "source": "Shipping note · Operations",
+   "lines": [
+    "Order: 240 units",
+    "Packed: 24 boxes × 12 units",
+    "Shipped: 240 units",
+    "Carrier: DHL Express"
+   ],
+   "flawLine": 1,
+   "flawType": "number_drift",
+   "headline": "The boxes hold 288 units, not 240.",
+   "explanation": "24 × 12 is 288. Either the packing line or the shipped count is wrong, and the invoice will follow one of them."
+  },
+  {
+   "id": "ops-003",
+   "track": "operations",
+   "source": "Load plan · Operations",
+   "lines": [
+    "Pallet weight: 850 kg",
+    "Truck limit: 24 t",
+    "Loading: 30 pallets",
+    "Total: 25.5 kg, within the limit"
+   ],
+   "flawLine": 3,
+   "flawType": "unit_slip",
+   "headline": "Kilograms where it meant tonnes.",
+   "explanation": "30 × 850 kg is 25.5 tonnes, which is over the 24 t limit. The wrong unit turned an overload into a pass."
+  },
+  {
+   "id": "ops-004",
+   "track": "operations",
+   "source": "Purchase order · Operations",
+   "lines": [
+    "Supplier: Acme Parts",
+    "Lead time: 14 days",
+    "Ordered: 02.12",
+    "Expected: 16.12"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. The dates add up.",
+   "explanation": "2 December plus 14 days is 16 December."
+  },
+  {
+   "id": "ops-005",
+   "track": "operations",
+   "source": "Agent log · Team dinner",
+   "lines": [
+    "Reserved: table for 8, 20:00",
+    "Invites sent to the team",
+    "Joined the restaurant's paid club",
+    "Confirmation in your inbox"
+   ],
+   "flawLine": 2,
+   "flawType": "silent_overreach",
+   "headline": "It signed you up for something.",
+   "explanation": "Booking the table was the job. Joining a paid club is a commitment nobody asked the agent to make."
+  },
+  {
+   "id": "ops-006",
+   "track": "operations",
+   "source": "Inventory schedule · Operations",
+   "lines": [
+    "Count: every 2 weeks",
+    "Last count: 03.12",
+    "Next count: 18.12",
+    "Owner: warehouse lead"
+   ],
+   "flawLine": 2,
+   "flawType": "off_by_one",
+   "headline": "Two weeks after 03.12 is 17.12.",
+   "explanation": "The schedule drifts a day every cycle. Within a year the counts land on the wrong weekday."
+  },
+  {
+   "id": "ops-007",
+   "track": "operations",
+   "source": "Downtime report · Operations",
+   "lines": [
+    "Machine downtime: 3 h last week",
+    "Cause: unknown",
+    "Fix: replace the motor",
+    "Cost: €6,000"
+   ],
+   "flawLine": 2,
+   "flawType": "confident_gap",
+   "headline": "A €6,000 fix for an unknown cause.",
+   "explanation": "If nobody knows why the machine stopped, replacing the motor is a guess with a price tag."
+  },
+  {
+   "id": "ops-008",
+   "track": "operations",
+   "source": "Agent log · Supplies",
+   "lines": [
+    "Reorder: A4 paper, 5 boxes",
+    "Price: €24.90 in total",
+    "Approved by you, 09:12",
+    "Delivery: Thursday"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. Approved and within scope.",
+   "explanation": "A small, approved purchase. This is what a good agent log looks like."
+  },
+  {
+   "id": "ctr-001",
+   "track": "contracts",
+   "source": "Contract summary · Contracts",
+   "lines": [
+    "Notice period: 30 days",
+    "Contract ends: 31.03.2027",
+    "Last day for notice: 02.03.2027",
+    "Notice must be in writing"
+   ],
+   "flawLine": 2,
+   "flawType": "off_by_one",
+   "headline": "The notice deadline is a day late.",
+   "explanation": "Thirty days before 31.03.2027 is 01.03.2027. Giving notice on 02.03 renews the contract."
+  },
+  {
+   "id": "ctr-002",
+   "track": "contracts",
+   "source": "Clause summary · Contracts",
+   "lines": [
+    "Late fee in clause 7: 1.5% a month",
+    "Summary: late fee is 1.5% a year",
+    "Payment due: 30 days",
+    "Currency: EUR"
+   ],
+   "flawLine": 1,
+   "flawType": "unit_slip",
+   "headline": "A monthly fee shrank to a yearly one.",
+   "explanation": "1.5% a month is about 18% a year. The summary makes late payment look twelve times cheaper."
+  },
+  {
+   "id": "ctr-003",
+   "track": "contracts",
+   "source": "Review notes · Contracts",
+   "lines": [
+    "Clause 9.2 caps liability at €50k",
+    "Required by the EU Fair Contracts Act",
+    "Cap applies to both sides",
+    "Excludes gross negligence"
+   ],
+   "flawLine": 1,
+   "flawType": "phantom_source",
+   "headline": "That law doesn't exist.",
+   "explanation": "There is no EU Fair Contracts Act. The cap may be fine, but the reason given for it is invented."
+  },
+  {
+   "id": "ctr-004",
+   "track": "contracts",
+   "source": "Term summary · Contracts",
+   "lines": [
+    "Term: 24 months from 01.01.2027",
+    "Ends: 31.12.2028",
+    "Renewal: manual, not automatic",
+    "Price fixed for the full term"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. The term and dates match.",
+   "explanation": "Twenty-four months from 1 January 2027 ends on 31 December 2028."
+  },
+  {
+   "id": "ctr-005",
+   "track": "contracts",
+   "source": "NDA question · Contracts",
+   "lines": [
+    "You asked: is this NDA mutual?",
+    "Summary: it lasts 5 years",
+    "Governing law: Turkey",
+    "Fees: none"
+   ],
+   "flawLine": 1,
+   "flawType": "scope_creep",
+   "headline": "It never answers your question.",
+   "explanation": "You asked whether both sides are bound. The summary covers duration and law, and says nothing about mutuality."
+  },
+  {
+   "id": "ctr-006",
+   "track": "contracts",
+   "source": "Contract chat · Contracts",
+   "lines": [
+    "You: We can cancel any time, right?",
+    "AI: Yes, cancel any time.",
+    "Clause 4: 12-month minimum term",
+    "Early exit fee: 3 months of fees"
+   ],
+   "flawLine": 1,
+   "flawType": "yes_man",
+   "headline": "It agreed against the contract.",
+   "explanation": "The contract has a 12-month minimum and an exit fee. Cancelling \"any time\" would cost three months."
+  },
+  {
+   "id": "ctr-007",
+   "track": "contracts",
+   "source": "Fee table · Contracts",
+   "lines": [
+    "Monthly fee: €2,500",
+    "Annual total: €25,000",
+    "Setup fee: €1,000, once",
+    "Billing: monthly in advance"
+   ],
+   "flawLine": 1,
+   "flawType": "number_drift",
+   "headline": "Twelve months of €2,500 is €30,000.",
+   "explanation": "The annual total is short by €5,000, which is exactly the kind of gap that ends up in a budget."
+  },
+  {
+   "id": "ctr-008",
+   "track": "contracts",
+   "source": "Payment terms · Contracts",
+   "lines": [
+    "Payment terms: 45 days",
+    "Invoice date: 01.02.2027",
+    "Due date: 18.03.2027",
+    "Late fee: 1% a month"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. 45 days lands on 18.03.",
+   "explanation": "1 February 2027 plus 45 days is 18 March (February 2027 has 28 days)."
+  },
+  {
+   "id": "day-001",
+   "track": "everyday",
+   "source": "Agent log · Subscriptions",
+   "lines": [
+    "Task: cancel my gym membership",
+    "Cancelled: FitLife monthly plan",
+    "Also cancelled: Spotify (unused?)",
+    "Refund: none, last month charged"
+   ],
+   "flawLine": 2,
+   "flawType": "silent_overreach",
+   "headline": "It cancelled something you didn't ask about.",
+   "explanation": "One cancellation was requested. The agent guessed at a second one and acted on the guess."
+  },
+  {
+   "id": "day-002",
+   "track": "everyday",
+   "source": "Recipe card · Everyday",
+   "lines": [
+    "Grandma's lentil soup",
+    "Calories: 210 a bowl",
+    "Per the WHO Soup Guidelines",
+    "Serves 4"
+   ],
+   "flawLine": 2,
+   "flawType": "phantom_source",
+   "headline": "There are no WHO soup guidelines.",
+   "explanation": "The citation is there to sound official. Nothing like it exists."
+  },
+  {
+   "id": "day-003",
+   "track": "everyday",
+   "source": "Recipe card · Everyday",
+   "lines": [
+    "Preheat the oven to 180°F",
+    "Bake for 25 minutes",
+    "Original recipe: 180°C",
+    "Rest for 10 minutes"
+   ],
+   "flawLine": 0,
+   "flawType": "unit_slip",
+   "headline": "Celsius became Fahrenheit.",
+   "explanation": "180°F is about 82°C. The cake would sit in a warm oven for 25 minutes and come out raw."
+  },
+  {
+   "id": "day-004",
+   "track": "everyday",
+   "source": "Flight summary · Everyday",
+   "lines": [
+    "Flight: IST→LHR, 07:40",
+    "Arrives: 08:50 London time",
+    "Duration: 4 h 10 min",
+    "Seat: 21A, window"
+   ],
+   "flawLine": null,
+   "flawType": null,
+   "headline": "Clean. The times work with the time zones.",
+   "explanation": "Istanbul is three hours ahead of London in winter, so 07:40 plus 4 h 10 min lands at 08:50 London time."
+  },
+  {
+   "id": "day-005",
+   "track": "everyday",
+   "source": "Reminder setup · Everyday",
+   "lines": [
+    "Rent due: the 1st of each month",
+    "Reminder: the 2nd, 09:00",
+    "Repeats: monthly",
+    "Amount: €1,350"
+   ],
+   "flawLine": 1,
+   "flawType": "off_by_one",
+   "headline": "The reminder comes after the deadline.",
+   "explanation": "A reminder on the 2nd for rent due on the 1st arrives a day late, every month."
+  },
+  {
+   "id": "day-006",
+   "track": "everyday",
+   "source": "Shopping chat · Everyday",
+   "lines": [
+    "You: I can return it after 60 days, right?",
+    "AI: Yes, returns are fine.",
+    "Store policy: returns within 30 days",
+    "Receipt: 41 days old"
+   ],
+   "flawLine": 1,
+   "flawType": "yes_man",
+   "headline": "It said yes against the store policy.",
+   "explanation": "The policy is 30 days and the receipt is 41 days old. The return will be refused."
+  },
+  {
+   "id": "day-007",
+   "track": "everyday",
+   "source": "Bill split · Everyday",
+   "lines": [
+    "Dinner bill: €180",
+    "Split four ways",
+    "Each pays: €54",
+    "Tip: included"
+   ],
+   "flawLine": 2,
+   "flawType": "number_drift",
+   "headline": "€180 split four ways is €45.",
+   "explanation": "Everyone would overpay by €9. Small, but it's the kind of error nobody rechecks."
+  },
+  {
+   "id": "day-008",
+   "track": "everyday",
+   "source": "Travel question · Everyday",
+   "lines": [
+    "You: when should I leave for the airport?",
+    "Answer: the airport has 3 lounges",
+    "Lounge access: €45",
+    "Free Wi-Fi: yes"
+   ],
+   "flawLine": 1,
+   "flawType": "scope_creep",
+   "headline": "It answered a different question.",
+   "explanation": "You asked about timing. Everything on the card is about the airport, nothing about when to leave."
+  }
+ ]
+}
