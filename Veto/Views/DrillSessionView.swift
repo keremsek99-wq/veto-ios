@@ -85,10 +85,11 @@ struct DrillSessionView: View {
                     .padding(.horizontal, 20)
                     .padding(.bottom, 12)
             } else {
+                Spacer(minLength: 16)
                 card(interactive: true)
+                    .background(alignment: .bottom) { deckBehind }
                     .padding(.horizontal, 20)
-                    .padding(.top, 16)
-                Spacer(minLength: 12)
+                Spacer(minLength: 28)
                 controls
                     .padding(.horizontal, 20)
                     .padding(.bottom, 12)
@@ -125,7 +126,7 @@ struct DrillSessionView: View {
                 Image(systemName: current.track.symbol)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.trust)
-                Tag(text: "\(current.track.title) · \(current.source)", color: Theme.trust)
+                Tag(text: current.source, color: Theme.trust)
                     .lineLimit(1)
             }
             .padding(.bottom, 6)
@@ -156,6 +157,22 @@ struct DrillSessionView: View {
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: "Veto") { commit(.veto) }
         .accessibilityAction(named: "Trust") { commit(.trust) }
+    }
+
+    /// The cards still to come, peeking out under the current one.
+    private var deckBehind: some View {
+        let behind = min(2, request.drills.count - index - 1)
+        return ZStack {
+            ForEach(Array(stride(from: behind, through: 1, by: -1)), id: \.self) { depth in
+                RoundedRectangle(cornerRadius: 22)
+                    .fill(Theme.surface100)
+                    .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Theme.line, lineWidth: 1))
+                    .scaleEffect(x: 1 - 0.05 * CGFloat(depth), y: 1, anchor: .bottom)
+                    .offset(y: 10 * CGFloat(depth))
+                    .opacity(1 - 0.35 * Double(depth))
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder

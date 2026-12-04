@@ -323,6 +323,26 @@ final class AppModel: ObservableObject {
                 result.score = Scoring.apply(points, to: result.score)
             }
         }
+        // A few weeks of practice rounds so blind spots and calibration have data.
+        for (i, drill) in pool.enumerated() where i < 40 {
+            let slip: Bool
+            switch drill.flawType {
+            case .yesMan: slip = i % 3 != 0
+            case .phantomSource: slip = i % 2 == 0
+            default: slip = i % 6 == 0
+            }
+            let decision: Decision = drill.isFlawed ? (slip ? .trust : .veto) : (slip ? .veto : .trust)
+            let line = decision == .veto ? (drill.flawLine ?? 0) : nil
+            let confidence = [80, 70, 90, 80, 60][i % 5]
+            let outcome = Scoring.outcome(for: drill, decision: decision, selectedLine: line)
+            let points = Scoring.points(for: outcome, confidence: confidence)
+            result.answers.append(Answer(
+                id: UUID(), drillID: drill.id, mode: .practice, dayIndex: nil, decision: decision,
+                selectedLine: line, confidence: confidence, outcome: outcome, points: points,
+                flawType: drill.flawType, date: Date().addingTimeInterval(-Double(40 - i) * 43_200)
+            ))
+            result.score = Scoring.apply(points, to: result.score)
+        }
         return result
     }
     #endif
