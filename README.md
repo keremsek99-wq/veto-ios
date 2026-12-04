@@ -35,12 +35,12 @@ screenshot shows its "plans couldn't load" state; real prices appear in TestFlig
 
 ## Going live (manual steps)
 
-1. **Pages:** Settings → Pages → Deploy from branch → `main` / `docs`. Privacy and terms then live at
+1. **Pages** (done): Settings → Pages → Deploy from branch → `main` / `docs`. Privacy and terms then live at
    `https://keremsek99-wq.github.io/veto-ios/privacy.html` and `/terms.html`.
-2. **App ID:** register `com.keremsekerci.veto` (Team Y2QMC43SDB) with In-App Purchase.
-3. **App Store Connect:** new app "VETO" (if taken: "VETO: Hard to Fool"), bundle id above,
+2. **App ID** (done): register `com.keremsekerci.veto` (Team Y2QMC43SDB) with In-App Purchase.
+3. **App Store Connect** (done): app "VETO: Spot AI Mistakes" (Apple ID 6842904197), bundle id above,
    subscription group `VETO Pro` with
-   - `veto.pro.yearly` — $59.99 / year, introductory offer: free, 3 weeks
+   - `veto.pro.yearly` — $59.99 / year, introductory offer: free, 2 weeks
    - `veto.pro.monthly` — $9.99 / month, no intro offer
 4. **Secrets** (Settings → Secrets and variables → Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`
    for `testflight.yml`; optional `ANTHROPIC_API_KEY` for `content.yml` (daily packs).

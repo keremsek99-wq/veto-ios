@@ -42,7 +42,7 @@
           "introductoryOffer" : {
             "internalID" : "VETO_YEARLY_TRIAL",
             "paymentMode" : "free",
-            "subscriptionPeriod" : "P3W"
+            "subscriptionPeriod" : "P2W"
           },
           "localizations" : [
             {

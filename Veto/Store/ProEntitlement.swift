@@ -61,7 +61,7 @@ final class ProEntitlement: ObservableObject {
         products.first { $0.id == id }
     }
 
-    /// "21 days free" when the user can still take the intro offer, else nil.
+    /// "14 days free" when the user can still take the intro offer, else nil.
     func trialText(for product: Product) -> String? {
         guard trialEligible[product.id] == true,
               let offer = product.subscription?.introductoryOffer,

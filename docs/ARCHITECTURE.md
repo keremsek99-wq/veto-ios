@@ -46,7 +46,7 @@ Calibration compares the most-used confidence level with the hit rate at that le
 
 - `AppModel` (single `ObservableObject`): progress JSON in Application Support, day/streak/stats,
   practice selection (weakest flaw types first), remote pack refresh.
-- `ProEntitlement`: StoreKit 2, `veto.pro.yearly` ($59.99, 3-week free trial) and `veto.pro.monthly` ($9.99).
+- `ProEntitlement`: StoreKit 2, `veto.pro.yearly` ($59.99, 2-week free trial; App Store Connect offers no 3-week option) and `veto.pro.monthly` ($9.99).
 - Views: onboarding (welcome → how it works → tracks → paywall), Today, drill session (swipe card,
   stamp, reveal), day result with a light share card (`ImageRenderer` + `ShareLink`, squares only),
   Practice (Pro), Score (free: score, tier, streak, weakest spot; Pro: all blind spots, calibration,
