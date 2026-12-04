@@ -10,7 +10,13 @@ struct YouView: View {
     @State private var showHow = false
 
     var body: some View {
-        NavigationStack {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("You")
+                .font(Theme.display(28, .bold, relativeTo: .largeTitle))
+                .foregroundStyle(Theme.ink)
+                .frame(minHeight: 44)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
             List {
                 Section {
                     ForEach(Track.allCases) { track in
@@ -91,12 +97,10 @@ struct YouView: View {
                 .listRowBackground(Theme.surface100)
             }
             .scrollContentBackground(.hidden)
-            .background(Theme.surface0.ignoresSafeArea())
             .foregroundStyle(Theme.ink)
             .tint(Theme.trust)
-            .navigationTitle("You")
-            .toolbarBackground(Theme.surface0, for: .navigationBar)
         }
+        .background(Theme.surface0.ignoresSafeArea())
         .sheet(isPresented: $showPaywall) {
             PaywallView(onDone: { showPaywall = false })
                 .environmentObject(model)

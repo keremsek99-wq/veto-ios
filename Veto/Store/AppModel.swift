@@ -301,7 +301,8 @@ final class AppModel: ObservableObject {
     }
 
     private func sampleData(includeToday: Bool) -> ProgressData {
-        var result = ProgressData(answers: [], score: Scoring.startScore, tracks: [.finance, .operations], onboarded: true)
+        // Starts low so the seeded history lands in a believable mid tier, not at the cap.
+        var result = ProgressData(answers: [], score: 340, tracks: [.finance, .operations], onboarded: true)
         let today = todayIndex
         let lastDay = includeToday ? today : today - 1
         let start = max(1, lastDay - 22)

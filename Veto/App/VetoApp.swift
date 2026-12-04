@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 @main
 struct VetoApp: App {
@@ -9,22 +8,8 @@ struct VetoApp: App {
     @MainActor
     init() {
         FontRegistry.registerBundledFonts()
-        VetoApp.styleNavigationBars()
         _model = StateObject(wrappedValue: AppModel())
         _pro = StateObject(wrappedValue: ProEntitlement.shared)
-    }
-
-    /// Large titles in Unbounded so the You tab matches the other tabs' headers.
-    private static func styleNavigationBars() {
-        let ink = UIColor(Theme.ink)
-        let large = UIFont(name: "Unbounded-Bold", size: 28) ?? .systemFont(ofSize: 28, weight: .bold)
-        let inline = UIFont(name: "Unbounded-SemiBold", size: 17) ?? .systemFont(ofSize: 17, weight: .semibold)
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithTransparentBackground()
-        appearance.largeTitleTextAttributes = [.font: large, .foregroundColor: ink]
-        appearance.titleTextAttributes = [.font: inline, .foregroundColor: ink]
-        UINavigationBar.appearance().standardAppearance = appearance
-        UINavigationBar.appearance().scrollEdgeAppearance = appearance
     }
 
     var body: some Scene {
