@@ -272,7 +272,7 @@ final class AppModel: ObservableObject {
         return base.appendingPathComponent("veto-progress.json")
     }
 
-    static func loadBundledPool(bundle: Bundle) -> [Drill] {
+    nonisolated static func loadBundledPool(bundle: Bundle) -> [Drill] {
         guard let url = bundle.url(forResource: "drills", withExtension: "json"),
               let body = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(DrillFile.self, from: body)
