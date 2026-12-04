@@ -44,10 +44,12 @@ jobs:
           for runtime in sorted(devices, reverse=True):
               if 'iOS' not in runtime:
                   continue
-              for d in devices[runtime]:
-                  if d['name'].startswith('iPhone 16'):
-                      print(d['udid'])
-                      sys.exit(0)
+              # 6.9-inch first: its screenshots (1320x2868) are App Store ready.
+              for wanted in ('iPhone 16 Pro Max', 'iPhone 17 Pro Max', 'iPhone 16'):
+                  for d in devices[runtime]:
+                      if d['name'] == wanted or (wanted == 'iPhone 16' and d['name'].startswith('iPhone 16')):
+                          print(d['udid'])
+                          sys.exit(0)
           sys.exit('no iPhone 16 simulator found')
           ")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
@@ -85,6 +87,7 @@ jobs:
           set -euo pipefail
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Veto.app
           mkdir -p shots
           shot() {
@@ -114,6 +117,9 @@ jobs:
         run: |
           set -euo pipefail
           cd shots
+          # Full-resolution copies for App Store uploads; previews are resized below.
+          mkdir -p full
+          cp *.png full/
           for f in *.png; do sips -Z 1400 "$f" >/dev/null; done
           {
             echo "# Screenshots"
